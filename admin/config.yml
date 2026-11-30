@@ -2,6 +2,10 @@ backend:
   name: git-gateway
   branch: main            # change to master if that is your default branch
 
+# Saves in /admin become drafts. Only pressing Publish updates the live site
+# (each publish is one Netlify deploy).
+publish_mode: editorial_workflow
+
 media_folder: images/uploads     # where uploaded photos are stored in the repo
 public_folder: /images/uploads   # the path used on the live site
 
