@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>South West Rise Basketball</title>
 <meta name="description" content="South West Runs and South West Rise — open scrimmages anyone can book, and a basketball club with men's and juniors squads.">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="favicon.png">
+<link rel="icon" type="image/png" href="/.netlify/images?url=%2Ffavicon.png&amp;w=180&amp;fm=png">
+<link rel="apple-touch-icon" href="/.netlify/images?url=%2Ffavicon.png&amp;w=180&amp;fm=png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Saira+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -55,7 +55,7 @@
   <section id="runs" class="sec-runs">
     <div class="wrap">
       <div class="brand-header">
-        <img class="runs-logo" src="images/logo-runs.webp" alt="South West Runs">
+        <img class="runs-logo" src="/.netlify/images?url=%2Fimages%2Flogo-runs.webp&amp;w=320&amp;q=80" onerror="this.onerror=null;this.src='images/logo-runs.webp'" alt="South West Runs">
         <span class="rule"></span>
       </div>
       <div class="section-tag">The scrimmage</div>
@@ -84,9 +84,9 @@
       </div>
 
       <div class="photo-row">
-        <div class="photo"><img src="images/scrimmage-1.webp" alt="South West Runs session" data-zoom data-group="runs"></div>
-        <div class="photo"><img src="images/scrimmage-2.webp" alt="South West Runs session" data-zoom data-group="runs"></div>
-        <div class="photo"><img src="images/scrimmage-3.webp" alt="South West Runs session" data-zoom data-group="runs"></div>
+        <div class="photo"><img src="/.netlify/images?url=%2Fimages%2Fscrimmage-1.webp&amp;w=900&amp;q=80" loading="lazy" alt="South West Runs session" data-zoom data-group="runs"></div>
+        <div class="photo"><img src="/.netlify/images?url=%2Fimages%2Fscrimmage-2.webp&amp;w=900&amp;q=80" loading="lazy" alt="South West Runs session" data-zoom data-group="runs"></div>
+        <div class="photo"><img src="/.netlify/images?url=%2Fimages%2Fscrimmage-3.webp&amp;w=900&amp;q=80" loading="lazy" alt="South West Runs session" data-zoom data-group="runs"></div>
       </div>
     </div>
   </section>
@@ -205,14 +205,18 @@
   </div>
 </footer>
 
-<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 <script>
-  if (window.netlifyIdentity) {
-    window.netlifyIdentity.on("init", function (user) {
-      if (!user) {
+  /* The Netlify login widget is only needed when someone arrives from an
+     invite, confirmation or password-reset email. /admin loads its own copy. */
+  if (/(invite_token|recovery_token|confirmation_token|email_change_token|access_token)=/.test(location.hash)) {
+    var idw = document.createElement("script");
+    idw.src = "https://identity.netlify.com/v1/netlify-identity-widget.js";
+    idw.onload = function () {
+      if (window.netlifyIdentity) {
         window.netlifyIdentity.on("login", function () { document.location.href = "/admin/"; });
       }
-    });
+    };
+    document.head.appendChild(idw);
   }
 </script>
 <script src="js/main.js" defer></script>
