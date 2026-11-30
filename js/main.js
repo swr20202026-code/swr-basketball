@@ -152,7 +152,7 @@ load('content/teams.json').then(function(d){
   function setPhoto(sel, src, alt){
     if(!src) return;
     var box = document.querySelector(sel);
-    if(box) box.innerHTML = zoomImg(src, alt, 'teams', 1200);
+    if(box) box.innerHTML = zoomImg(src, alt, 'teams', 900);
   }
   setPhoto('.team.mens .team-photo', d.mens, "South West Rise men's team");
   setPhoto('.team.juniors .team-photo', d.juniors, 'South West Rise juniors');
@@ -200,7 +200,7 @@ load('content/shop.json').then(function(d){
     var imgs = (p.images||[]).map(function(x){ return typeof x==='string' ? x : (x && x.image) || ''; }).filter(Boolean);
     var group = 'shop-'+i;
     var main = imgs.length
-      ? '<div class="prod-img">'+zoomImg(imgs[0], p.name, group, 800)+'</div>'
+      ? '<div class="prod-img">'+zoomImg(imgs[0], p.name, group, 640)+'</div>'
       : '<div class="prod-img prod-noimg"><span>Photo coming soon</span></div>';
     var thumbs = imgs.length>1
       ? '<div class="prod-thumbs">'+imgs.slice(1).map(function(src){ return zoomImg(src, p.name, group, 200); }).join('')+'</div>' : '';
