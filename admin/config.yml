@@ -7,7 +7,6 @@ backend:
 publish_mode: editorial_workflow
 
 media_folder: images/uploads     # where uploaded photos are stored in the repo
-# Photo fields below are capped at 1MB (max_file_size is in bytes) to keep bandwidth down.
 public_folder: /images/uploads   # the path used on the live site
 
 collections:
@@ -48,7 +47,7 @@ collections:
             summary: "{{fields.caption}}"
             hint: "Add as many as you like. The first 6 show on the site."
             fields:
-              - { label: Photo, name: image, widget: image, hint: "Max 1MB per photo. Resize big phone photos first (about 2000px wide is plenty).", media_library: { config: { max_file_size: 1048576 } } }
+              - { label: Photo, name: image, widget: image }
               - { label: "Caption / name (so you can tell them apart)", name: caption, widget: string, required: false }
 
   - name: teams
@@ -58,8 +57,8 @@ collections:
         label: "Men's team & Juniors"
         file: content/teams.json
         fields:
-          - { label: "Men's team photo", name: mens, widget: image, required: false, hint: "Max 1MB per photo. Resize big phone photos first (about 2000px wide is plenty).", media_library: { config: { max_file_size: 1048576 } } }
-          - { label: "Juniors photo", name: juniors, widget: image, required: false, hint: "Max 1MB per photo. Resize big phone photos first (about 2000px wide is plenty).", media_library: { config: { max_file_size: 1048576 } } }
+          - { label: "Men's team photo", name: mens, widget: image, required: false }
+          - { label: "Juniors photo", name: juniors, widget: image, required: false }
 
   - name: shop
     label: Shop (merch)
@@ -84,8 +83,8 @@ collections:
                 name: images
                 widget: list
                 required: false
-                hint: "The first photo is the main one. Customers can click to see them all large. Max 1MB per photo."
-                field: { label: Photo, name: image, widget: image, media_library: { config: { max_file_size: 1048576 } } }
+                hint: "The first photo is the main one. Customers can click to see them all large."
+                field: { label: Photo, name: image, widget: image }
               - { label: "SumUp payment link", name: link, widget: string, required: false, hint: "Paste the reusable SumUp payment link. Used when there are no sizes, or for any size without its own link." }
               - label: Sizes
                 name: sizes
