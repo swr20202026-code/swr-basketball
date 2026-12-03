@@ -247,6 +247,7 @@
   .prod-buy{margin-top:auto;text-align:center;display:block;font-size:16px;padding:12px 18px;}
   .prod-buy.is-off{background:var(--panel-2);color:var(--muted);cursor:not-allowed;transform:none;}
   .shop-note{margin:18px 0 0;color:var(--muted);font-size:14px;}
+  #shopIntro, #shopNote, .prod-body > p{white-space:pre-line;}
 
   /* lightbox */
   .lb{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;background:rgba(6,7,9,.94);padding:56px 64px;}
